@@ -10,11 +10,11 @@ import AccountContext
 
 private let vantagramStarsBonusChoices: [(Int64, String)] = [
     (0, "Нет (настоящий баланс)"),
-    (100, "+100 ⭐"),
-    (1000, "+1 000 ⭐"),
-    (10000, "+10 000 ⭐"),
-    (100000, "+100 000 ⭐"),
-    (1000000, "+1 000 000 ⭐")
+    (100, "+100 звёзд"),
+    (1000, "+1 000 звёзд"),
+    (10000, "+10 000 звёзд"),
+    (100000, "+100 000 звёзд"),
+    (1000000, "+1 000 000 звёзд")
 ]
 
 private func vantagramStarsBonusTitle(_ value: Int64) -> String {
@@ -23,7 +23,7 @@ private func vantagramStarsBonusTitle(_ value: Int64) -> String {
             return item.1
         }
     }
-    return "+\(value) ⭐"
+    return "+\(value) звёзд"
 }
 
 private final class VantagramGiftsArguments {
@@ -142,7 +142,7 @@ private enum VantagramGiftsEntry: ItemListNodeEntry {
         case let .localGift(_, position, title, price):
             let configuration = UIImage.SymbolConfiguration(pointSize: 17.0, weight: .semibold)
             let icon = UIImage(systemName: "gift.fill", withConfiguration: configuration)?.withTintColor(presentationData.theme.list.itemAccentColor, renderingMode: .alwaysOriginal)
-            return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, title: title, titleIcon: icon, label: "\(price) ⭐", sectionId: self.section, style: .blocks, action: {
+            return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, title: title, titleIcon: icon, label: "\(price) звёзд", sectionId: self.section, style: .blocks, action: {
                 arguments.removeLocalGift(position)
             })
         case .localAdd:
@@ -154,7 +154,7 @@ private enum VantagramGiftsEntry: ItemListNodeEntry {
         case .starsHeader:
             return ItemListSectionHeaderItem(presentationData: presentationData, text: "ЗВЁЗДЫ", sectionId: self.section)
         case let .starsBonus(label):
-            return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, title: "Добавить звёзды к балансу", label: label, sectionId: self.section, style: .blocks, action: {
+            return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, title: "Добавить звёзды к балансу", titleIcon: UIImage(systemName: "star.fill")?.withTintColor(presentationData.theme.list.itemAccentColor, renderingMode: .alwaysOriginal), label: label, sectionId: self.section, style: .blocks, action: {
                 arguments.pickStarsBonus()
             })
         case .starsFooter:
@@ -216,7 +216,7 @@ func vantagramGiftsController(context: AccountContext) -> ViewController {
                 var options: [VantagramPickerOption] = []
                 for item in catalog ?? [] {
                     if case let .generic(gift) = item {
-                        options.append(VantagramPickerOption(id: "\(gift.id)", title: "\(gift.title ?? "Подарок") · \(gift.price) ⭐", symbol: "gift.fill"))
+                        options.append(VantagramPickerOption(id: "\(gift.id)", title: "\(gift.title ?? "Подарок") · \(gift.price) звёзд", symbol: "gift.fill"))
                     }
                 }
                 if options.isEmpty {
@@ -243,7 +243,7 @@ func vantagramGiftsController(context: AccountContext) -> ViewController {
         pickStarsBonus: {
             var options: [VantagramPickerOption] = []
             for item in vantagramStarsBonusChoices {
-                options.append(VantagramPickerOption(id: "\(item.0)", title: item.1, symbol: nil))
+                options.append(VantagramPickerOption(id: "\(item.0)", title: item.1, symbol: "star.fill"))
             }
             pushControllerImpl?(vantagramPickerController(
                 context: context,

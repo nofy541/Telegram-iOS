@@ -27,39 +27,11 @@ private let vantagramBubbleRadiusChoices: [(Double, String)] = [
     (22.0, "22")
 ]
 
-private let vantagramMessageFontChoices: [(String, String)] = [
-    ("inherit", "Как у интерфейса"),
-    ("default", "Системный"),
-    ("rounded", "Скруглённый"),
-    ("serif", "С засечками"),
-    ("monospaced", "Моноширинный")
-]
-
 private let vantagramInterfaceFontChoices: [(String, String)] = [
     ("default", "Системный"),
     ("rounded", "Скруглённый"),
     ("serif", "С засечками"),
     ("monospaced", "Моноширинный")
-]
-
-private let vantagramListAvatarChoices: [(Double, String)] = [
-    (1.0, "100%"),
-    (0.85, "85%"),
-    (0.7, "70%")
-]
-
-private let vantagramDoubleTapChoices: [(String, String)] = [
-    ("reaction", "Реакция (как в Telegram)"),
-    ("reply", "Ответить"),
-    ("copy", "Копировать текст"),
-    ("none", "Ничего")
-]
-
-private let vantagramListRowChoices: [(Double, String)] = [
-    (11.0, "Свободная"),
-    (8.0, "Обычная"),
-    (6.0, "Плотная"),
-    (4.0, "Очень плотная")
 ]
 
 private func vantagramNearestTitle(_ choices: [(Double, String)], _ value: Double) -> String {
@@ -70,16 +42,6 @@ private func vantagramNearestTitle(_ choices: [(Double, String)], _ value: Doubl
         }
     }
     return best.1
-}
-
-private func vantagramNearestId(_ choices: [(Double, String)], _ value: Double) -> String {
-    var best = choices[0]
-    for item in choices {
-        if abs(item.0 - value) < abs(best.0 - value) {
-            best = item
-        }
-    }
-    return "\(best.0)"
 }
 
 private func vantagramStringTitle(_ choices: [(String, String)], _ id: String) -> String {
@@ -178,31 +140,21 @@ private func vantagramDesignEntries() -> [VantagramDesignEntry] {
     entries.append(.footer(next(), 0, "Форма аватарок в списке чатов, в чатах и в профилях."))
 
     entries.append(.header(next(), 1, "ПУЗЫРИ СООБЩЕНИЙ"))
-    entries.append(.link(next(), 1, "bubbleRadius", "Радиус углов пузырей", vantagramNearestTitle(vantagramBubbleRadiusChoices, VantagramUI.storedBubbleRadius)))
-    entries.append(.toggle(next(), 1, "bubbleTails", "Хвостики у пузырей", !VantagramUI.storedBubbleNoTails))
-    entries.append(.footer(next(), 1, "Это ваши настройки Vantagram: они перекрывают значения темы."))
+    entries.append(.link(next(), 1, "bubbleRadius", "Форма сообщений", vantagramNearestTitle(vantagramBubbleRadiusChoices, VantagramUI.storedBubbleRadius)))
+    entries.append(.footer(next(), 1, "Живой пример переписки: радиус углов и хвостики. Изменения можно попробовать перед сохранением."))
 
     entries.append(.header(next(), 2, "ШРИФТЫ И РАЗМЕРЫ"))
-    entries.append(.link(next(), 2, "interfaceFont", "Шрифт интерфейса", vantagramStringTitle(vantagramInterfaceFontChoices, VantagramUI.storedFontDesign)))
-    entries.append(.link(next(), 2, "messageFont", "Шрифт сообщений", vantagramStringTitle(vantagramMessageFontChoices, VantagramUI.storedMessageFont)))
+    entries.append(.link(next(), 2, "interfaceFont", "Шрифты интерфейса и сообщений", vantagramStringTitle(vantagramInterfaceFontChoices, VantagramUI.storedFontDesign)))
     entries.append(.link(next(), 2, "textSize", "Размер текста", ""))
     entries.append(.footer(next(), 2, "Размер текста открывает стандартный экран с ползунком и живым примером чата."))
 
     entries.append(.header(next(), 3, "СПИСОК ЧАТОВ"))
-    entries.append(.link(next(), 3, "listAvatar", "Размер аватарок", vantagramNearestTitle(vantagramListAvatarChoices, VantagramUI.storedListAvatarScale)))
-    entries.append(.link(next(), 3, "listRow", "Плотность строк", vantagramNearestTitle(vantagramListRowChoices, VantagramUI.storedListRowPadding)))
-    entries.append(.footer(next(), 3, "Плотнее строки, больше чатов на экране."))
+    entries.append(.link(next(), 3, "listAvatar", "Размер, форма и плотность", "Предпросмотр"))
+    entries.append(.footer(next(), 3, "Три ползунка и пример списка чатов. Результат виден сразу."))
 
     entries.append(.header(next(), 6, "ЖЕСТЫ"))
-    entries.append(.link(next(), 6, "doubleTap", "Двойной тап по сообщению", vantagramStringTitle(vantagramDoubleTapChoices, VantagramUI.doubleTapAction)))
-    entries.append(.footer(next(), 6, "Применяется сразу. Для ответа и копирования реакция по двойному тапу отключается."))
-
-    entries.append(.header(next(), 7, "СВАЙП ПО ЧАТУ В СПИСКЕ"))
-    entries.append(.toggle(next(), 7, "gesture.hideMute", "Скрыть действие «Звук»", VantagramUI.gestureFlag("hideMute")))
-    entries.append(.toggle(next(), 7, "gesture.hidePin", "Скрыть действие «Закрепить»", VantagramUI.gestureFlag("hidePin")))
-    entries.append(.toggle(next(), 7, "gesture.hideArchive", "Скрыть действие «Архив»", VantagramUI.gestureFlag("hideArchive")))
-    entries.append(.toggle(next(), 7, "gesture.hideDelete", "Скрыть действие «Удалить»", VantagramUI.gestureFlag("hideDelete")))
-    entries.append(.footer(next(), 7, "Убирает выбранные кнопки при свайпе влево по чату. Применяется после перезапуска."))
+    entries.append(.link(next(), 6, "doubleTap", "Двойной тап и действия свайпа", "Попробовать"))
+    entries.append(.footer(next(), 6, "Проверь выбранное действие на демонстрационном сообщении. Реальные чаты не изменяются."))
 
     entries.append(.header(next(), 8, "МЕДИА В ЧАТАХ"))
     entries.append(.toggle(next(), 8, "mediaMonths", "Подписи месяцев в медиа", VantagramUI.mediaMonthLabels))
@@ -228,75 +180,19 @@ func vantagramDesignController(context: AccountContext) -> ViewController {
         refresh.set(counter)
     }
 
-    func pushDoublePicker(title: String, header: String, footer: String, choices: [(Double, String)], current: Double, onSelect: @escaping (Double) -> Void) {
-        var options: [VantagramPickerOption] = []
-        for item in choices {
-            options.append(VantagramPickerOption(id: "\(item.0)", title: item.1, symbol: nil))
-        }
-        pushControllerImpl?(vantagramPickerController(
-            context: context,
-            title: title,
-            header: header,
-            footer: footer,
-            options: options,
-            selectedId: vantagramNearestId(choices, current),
-            onSelect: { id in
-                if let value = Double(id) {
-                    onSelect(value)
-                }
-                changed()
-            }
-        ))
-    }
-
-    func pushStringPicker(title: String, header: String, footer: String, choices: [(String, String)], current: String, onSelect: @escaping (String) -> Void) {
-        var options: [VantagramPickerOption] = []
-        for item in choices {
-            options.append(VantagramPickerOption(id: item.0, title: item.1, symbol: nil))
-        }
-        pushControllerImpl?(vantagramPickerController(
-            context: context,
-            title: title,
-            header: header,
-            footer: footer,
-            options: options,
-            selectedId: current,
-            onSelect: { id in
-                onSelect(id)
-                changed()
-            }
-        ))
-    }
-
     let arguments = VantagramDesignArguments(
         tap: { key in
             switch key {
             case "avatarRadius":
-                pushControllerImpl?(VantagramAvatarPreviewController(context: context))
+                pushControllerImpl?(VantagramPreviewController(context: context, kind: .chatList, didSave: changed))
             case "bubbleRadius":
-                pushDoublePicker(title: "Радиус пузырей", header: "РАДИУС УГЛОВ", footer: "«Как в теме» оставляет значение из стандартных настроек. Применяется после перезапуска.", choices: vantagramBubbleRadiusChoices, current: VantagramUI.storedBubbleRadius, onSelect: { value in
-                    VantagramUI.setDesignDouble("bubbleRadius", value)
-                })
-            case "interfaceFont":
-                pushStringPicker(title: "Шрифт интерфейса", header: "ШРИФТ", footer: "Применяется ко всему тексту после перезапуска.", choices: vantagramInterfaceFontChoices, current: VantagramUI.storedFontDesign, onSelect: { id in
-                    VantagramUI.setFontDesign(id)
-                })
-            case "messageFont":
-                pushStringPicker(title: "Шрифт сообщений", header: "ШРИФТ СООБЩЕНИЙ", footer: "Отдельный шрифт для текста сообщений. Применяется после перезапуска.", choices: vantagramMessageFontChoices, current: VantagramUI.storedMessageFont, onSelect: { id in
-                    VantagramUI.setMessageFont(id)
-                })
-            case "listAvatar":
-                pushDoublePicker(title: "Аватарки в списке", header: "РАЗМЕР АВАТАРОК", footer: "Применяется после перезапуска.", choices: vantagramListAvatarChoices, current: VantagramUI.storedListAvatarScale, onSelect: { value in
-                    VantagramUI.setDesignDouble("listAvatarScale", value)
-                })
+                pushControllerImpl?(VantagramPreviewController(context: context, kind: .bubbles, didSave: changed))
+            case "interfaceFont", "messageFont":
+                pushControllerImpl?(VantagramPreviewController(context: context, kind: .fonts, didSave: changed))
+            case "listAvatar", "listRow":
+                pushControllerImpl?(VantagramPreviewController(context: context, kind: .chatList, didSave: changed))
             case "doubleTap":
-                pushStringPicker(title: "Двойной тап", header: "ДЕЙСТВИЕ ПО ДВОЙНОМУ ТАПУ", footer: "Что делает двойной тап по сообщению в чате. Применяется сразу.", choices: vantagramDoubleTapChoices, current: VantagramUI.doubleTapAction, onSelect: { id in
-                    VantagramUI.setDoubleTapAction(id)
-                })
-            case "listRow":
-                pushDoublePicker(title: "Плотность строк", header: "ВЫСОТА СТРОК СПИСКА", footer: "Применяется после перезапуска.", choices: vantagramListRowChoices, current: VantagramUI.storedListRowPadding, onSelect: { value in
-                    VantagramUI.setDesignDouble("listRowPadding", value)
-                })
+                pushControllerImpl?(VantagramPreviewController(context: context, kind: .gestures, didSave: changed))
             case "textSize":
                 let _ = (context.sharedContext.accountManager.sharedData(keys: Set([ApplicationSpecificSharedDataKeys.presentationThemeSettings]))
                 |> take(1)
@@ -322,12 +218,6 @@ func vantagramDesignController(context: AccountContext) -> ViewController {
         toggle: { key, value in
             if key == "mediaMonths" {
                 VantagramUI.setMediaMonthLabels(value)
-                changed()
-            } else if key == "bubbleTails" {
-                VantagramUI.setDesignBool("bubbleNoTails", !value)
-                changed()
-            } else if key.hasPrefix("gesture.") {
-                VantagramUI.setGestureFlag(String(key.dropFirst("gesture.".count)), value)
                 changed()
             }
         }

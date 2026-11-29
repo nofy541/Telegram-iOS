@@ -623,105 +623,28 @@ public func vantagramSettingsController(context: AccountContext) -> ViewControll
             statePromise.set(VantagramSettingsState.load())
         },
         openDeletedIcon: {
-            var options: [VantagramPickerOption] = []
-            for symbol in VantagramGhost.deletedIconChoices {
-                options.append(VantagramPickerOption(id: symbol, title: vantagramDeletedIconTitle(symbol), symbol: symbol))
-            }
-            pushControllerImpl?(vantagramPickerController(
-                context: context,
-                title: "Значок удалённых",
-                header: "ЗНАЧОК У ВРЕМЕНИ СООБЩЕНИЯ",
-                footer: "Этот значок появляется рядом со временем сообщения, которое удалил собеседник.",
-                options: options,
-                selectedId: VantagramGhost.deletedIcon,
-                onSelect: { id in
-                    VantagramGhost.setDeletedIcon(id)
-                    statePromise.set(VantagramSettingsState.load())
-                }
-            ))
+            pushControllerImpl?(VantagramPreviewController(context: context, kind: .deleted, didSave: {
+                statePromise.set(VantagramSettingsState.load())
+            }))
         },
         openDeletedAlpha: {
-            var options: [VantagramPickerOption] = []
-            for alpha in VantagramGhost.deletedAlphaChoices {
-                options.append(VantagramPickerOption(id: "\(alpha)", title: vantagramDeletedAlphaTitle(alpha), symbol: nil))
-            }
-            let current = VantagramGhost.deletedAlpha
-            var selected = options.first?.id ?? "1.0"
-            for alpha in VantagramGhost.deletedAlphaChoices {
-                if abs(alpha - current) < 0.001 {
-                    selected = "\(alpha)"
-                }
-            }
-            pushControllerImpl?(vantagramPickerController(
-                context: context,
-                title: "Прозрачность удалённых",
-                header: "ПРОЗРАЧНОСТЬ СООБЩЕНИЯ",
-                footer: "Насколько заметным остаётся сообщение после удаления. 100% — как обычное.",
-                options: options,
-                selectedId: selected,
-                onSelect: { id in
-                    if let value = Double(id) {
-                        VantagramGhost.setDeletedAlpha(value)
-                    }
-                    statePromise.set(VantagramSettingsState.load())
-                }
-            ))
+            pushControllerImpl?(VantagramPreviewController(context: context, kind: .deleted, didSave: {
+                statePromise.set(VantagramSettingsState.load())
+            }))
         },
         updateHideAds: { value in
             VantagramGhost.setHideAds(value)
             statePromise.set(VantagramSettingsState.load())
         },
         openAnimationSpeed: {
-            var options: [VantagramPickerOption] = []
-            for item in vantagramAnimationSpeeds {
-                options.append(VantagramPickerOption(id: "\(item.0)", title: item.1, symbol: nil))
-            }
-            let current = VantagramAnimation.factor
-            var selected = "1.0"
-            var bestDistance = Double.greatestFiniteMagnitude
-            for item in vantagramAnimationSpeeds {
-                let distance = abs(item.0 - current)
-                if distance < bestDistance {
-                    bestDistance = distance
-                    selected = "\(item.0)"
-                }
-            }
-            pushControllerImpl?(vantagramPickerController(
-                context: context,
-                title: "Скорость анимаций",
-                header: "СКОРОСТЬ АНИМАЦИЙ ИНТЕРФЕЙСА",
-                footer: "Влияет на переходы, открытие экранов и пролистывание. Применяется сразу.",
-                options: options,
-                selectedId: selected,
-                onSelect: { id in
-                    if let value = Double(id) {
-                        VantagramAnimation.setFactor(value)
-                    }
-                    statePromise.set(VantagramSettingsState.load())
-                }
-            ))
+            pushControllerImpl?(VantagramPreviewController(context: context, kind: .animation, didSave: {
+                statePromise.set(VantagramSettingsState.load())
+            }))
         },
         openFontDesign: {
-            var options: [VantagramPickerOption] = []
-            for item in vantagramFontChoices {
-                options.append(VantagramPickerOption(id: item.0, title: item.1, symbol: nil))
-            }
-            pushControllerImpl?(vantagramPickerController(
-                context: context,
-                title: "Шрифт интерфейса",
-                header: "ШРИФТ",
-                footer: "Применяется ко всему тексту приложения. После выбора приложение закроется, а через секунду придёт уведомление: нажми на него, чтобы открыть Vantagram с новым шрифтом.",
-                options: options,
-                selectedId: VantagramUI.storedFontDesign,
-                onSelect: { id in
-                    if id == VantagramUI.storedFontDesign {
-                        return
-                    }
-                    VantagramUI.setFontDesign(id)
-                    statePromise.set(VantagramSettingsState.load())
-                    vantagramRestartApp()
-                }
-            ))
+            pushControllerImpl?(VantagramPreviewController(context: context, kind: .fonts, didSave: {
+                statePromise.set(VantagramSettingsState.load())
+            }))
         },
         updateNotchBadge: { value in
             VantagramGhost.setNotchBadge(value)
@@ -779,6 +702,9 @@ public func vantagramSettingsController(context: AccountContext) -> ViewControll
     }
 
     let controller = ItemListController(context: context, state: signal)
+    controller.didAppear = { _ in
+        statePromise.set(VantagramSettingsState.load())
+    }
     pushControllerImpl = { [weak controller] c in
         controller?.push(c)
     }
