@@ -144,16 +144,16 @@ private func vantagramDesignEntries() -> [VantagramDesignEntry] {
     entries.append(.footer(next(), 1, "Живой пример переписки: радиус углов и хвостики. Изменения можно попробовать перед сохранением."))
 
     entries.append(.header(next(), 2, "ШРИФТЫ И РАЗМЕРЫ"))
-    entries.append(.link(next(), 2, "interfaceFont", "Шрифты интерфейса и сообщений", vantagramStringTitle(vantagramInterfaceFontChoices, VantagramUI.storedFontDesign)))
+    entries.append(.link(next(), 2, "interfaceFont", "Шрифты", vantagramStringTitle(vantagramInterfaceFontChoices, VantagramUI.storedFontDesign)))
     entries.append(.link(next(), 2, "textSize", "Размер текста", ""))
     entries.append(.footer(next(), 2, "Размер текста открывает стандартный экран с ползунком и живым примером чата."))
 
     entries.append(.header(next(), 3, "СПИСОК ЧАТОВ"))
-    entries.append(.link(next(), 3, "listAvatar", "Размер, форма и плотность", "Предпросмотр"))
+    entries.append(.link(next(), 3, "listAvatar", "Вид списка", "Предпросмотр"))
     entries.append(.footer(next(), 3, "Три ползунка и пример списка чатов. Результат виден сразу."))
 
     entries.append(.header(next(), 6, "ЖЕСТЫ"))
-    entries.append(.link(next(), 6, "doubleTap", "Двойной тап и действия свайпа", "Попробовать"))
+    entries.append(.link(next(), 6, "doubleTap", "Настроить жесты", "Попробовать"))
     entries.append(.footer(next(), 6, "Проверь выбранное действие на демонстрационном сообщении. Реальные чаты не изменяются."))
 
     entries.append(.header(next(), 8, "МЕДИА В ЧАТАХ"))
