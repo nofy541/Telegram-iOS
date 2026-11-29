@@ -19,14 +19,19 @@ jobs:
 
       - name: Test Vantagram preview settings
         run: |
-          TEST_FRAMEWORKS="$(xcrun --sdk macosx --show-sdk-platform-path)/Developer/Library/Frameworks"
-          swiftc -D VANTAGRAM_STANDALONE_TESTS \
-            -F "$TEST_FRAMEWORKS" \
-            -Xlinker -rpath -Xlinker "$TEST_FRAMEWORKS" \
-            submodules/SettingsUI/Sources/VantagramDesignDraft.swift \
-            submodules/SettingsUI/Tests/VantagramDesignDraftTests.swift \
-            -o "$RUNNER_TEMP/vantagram-settings-tests"
-          "$RUNNER_TEMP/vantagram-settings-tests"
+          TEST_PACKAGE="$RUNNER_TEMP/vantagram-preview-tests"
+          mkdir -p "$TEST_PACKAGE/Sources/SettingsUI" "$TEST_PACKAGE/Tests/SettingsUITests"
+          cat > "$TEST_PACKAGE/Package.swift" <<'EOF'
+          // swift-tools-version: 6.0
+          import PackageDescription
+          let package = Package(name: "VantagramPreviewChecks", targets: [
+              .target(name: "SettingsUI"),
+              .testTarget(name: "SettingsUITests", dependencies: ["SettingsUI"])
+          ])
+          EOF
+          cp submodules/SettingsUI/Sources/VantagramDesignDraft.swift "$TEST_PACKAGE/Sources/SettingsUI/"
+          cp submodules/SettingsUI/Tests/VantagramDesignDraftTests.swift "$TEST_PACKAGE/Tests/SettingsUITests/"
+          swift test --package-path "$TEST_PACKAGE"
 
       - name: Write build configuration
         env:

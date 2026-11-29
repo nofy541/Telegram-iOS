@@ -1,8 +1,6 @@
 import Foundation
 import XCTest
-#if canImport(SettingsUI)
 @testable import SettingsUI
-#endif
 
 final class VantagramDesignDraftTests: XCTestCase {
     func testPreviewDoesNotWriteUntilSaved() throws {
@@ -49,16 +47,3 @@ final class VantagramDesignDraftTests: XCTestCase {
         XCTAssertEqual(draft.bubbleRadius, -1.0)
     }
 }
-
-#if VANTAGRAM_STANDALONE_TESTS
-@main
-private struct VantagramDesignDraftTestRunner {
-    static func main() {
-        XCTMain([testCase([
-            ("testPreviewDoesNotWriteUntilSaved", VantagramDesignDraftTests.testPreviewDoesNotWriteUntilSaved),
-            ("testSavingAppearancePreservesPrivacyAndArchiveSettings", VantagramDesignDraftTests.testSavingAppearancePreservesPrivacyAndArchiveSettings),
-            ("testImportedValuesCannotBreakPreviewGeometry", VantagramDesignDraftTests.testImportedValuesCannotBreakPreviewGeometry)
-        ])])
-    }
-}
-#endif
