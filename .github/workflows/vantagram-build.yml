@@ -19,7 +19,10 @@ jobs:
 
       - name: Test Vantagram preview settings
         run: |
+          TEST_FRAMEWORKS="$(xcrun --sdk macosx --show-sdk-platform-path)/Developer/Library/Frameworks"
           swiftc -D VANTAGRAM_STANDALONE_TESTS \
+            -F "$TEST_FRAMEWORKS" \
+            -Xlinker -rpath -Xlinker "$TEST_FRAMEWORKS" \
             submodules/SettingsUI/Sources/VantagramDesignDraft.swift \
             submodules/SettingsUI/Tests/VantagramDesignDraftTests.swift \
             -o "$RUNNER_TEMP/vantagram-settings-tests"
@@ -70,7 +73,7 @@ jobs:
             build \
             --configurationPath=vantagram-config.json \
             --codesigningInformationPath=vantagram-codesigning \
-            --buildNumber=1 \
+            --buildNumber="$GITHUB_RUN_NUMBER" \
             --configuration=release_arm64 > build.log 2>&1 || {
               echo "---- first errors ----"
               grep -m1 -A25 "ERROR:" build.log | cut -c1-500
